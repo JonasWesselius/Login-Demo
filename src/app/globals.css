@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    min-height: 100vh;
+  }
+  
+  /* Theme-aware background colors */
+  body:not(.dark) {
+    background-color: transparent;
+    color: #000000;
+  }
+  
+  body.dark {
+    background-color: transparent;
+    color: #ffffff;
+  }
+
+  :focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  
+  * {
+    transition: background-color 0.5s ease,
+                border-color 0.5s ease,
+                color 0.5s ease,
+                text-color 0.5s ease,
+                box-shadow 0.5s ease,
+                opacity 0.5s ease,
+                filter 0.5s ease;
+  }
+  
+
+  div[class*="bg-gradient"] {
+    transition: background 0.5s ease;
+  }
+  
+  /* Smooth transitions for form elements */
+  input, button, select, textarea {
+    transition: all 0.5s ease;
+  }
+  
+  .theme-transition {
+    transition: all 0.5s ease;
+  }
+  
+  .form-card-light {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-color: rgba(0, 0, 0, 0.1);
+  }
+  
+  .form-card-dark {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-color: rgba(34, 197, 94, 0.2);
+  }
+  
+  .form-text-light {
+    color: #1e293b;
+  }
+  
+  .form-text-dark {
+    color: white;
+  }
+  
+  .form-text-secondary-light {
+    color: #64748b;
+  }
+  
+  .form-text-secondary-dark {
+    color: #e2e8f0;
+  }
+  
+  .form-input-light {
+    background-color: rgba(255, 255, 255, 0.8);
+    border-color: rgba(0, 0, 0, 0.2);
+    color: #1e293b;
+  }
+  
+  .form-input-dark {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(34, 197, 94, 0.3);
+    color: white;
+  }
+  
+  .form-checkbox-light {
+    border-color: rgba(0, 0, 0, 0.3);
+    background-color: rgba(255, 255, 255, 0.7);
+  }
+  
+  .form-checkbox-dark {
+    border-color: rgba(34, 197, 94, 0.5);
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+  
+  .form-link-light {
+    color: #7c3aed;
+  }
+  
+  .form-link-dark {
+    color: #22c55e;
+  }
+  
+  .card, [class*="Card"], [class*="card"] {
+    transition: all 0.5s ease;
+  }
+}
+
+/* Custom Animations for Background Effects */
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
